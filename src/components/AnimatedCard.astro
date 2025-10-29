@@ -1,0 +1,53 @@
+---
+// Ejemplo de componente con animación GSAP
+---
+
+<div class="card">
+	<h2>Tarjeta Animada</h2>
+	<p>Esta tarjeta aparece con animación gracias a GSAP.</p>
+</div>
+
+<div class="card">
+	<h2>Otra Tarjeta</h2>
+	<p>Múltiples tarjetas con efecto stagger.</p>
+</div>
+
+<div class="card">
+	<h2>Tercera Tarjeta</h2>
+	<p>Las animaciones se ejecutan en secuencia.</p>
+</div>
+
+<script>
+	import gsap from "gsap";
+	import { onMount } from "astro";
+
+	onMount(() => {
+		gsap.from(".card", { 
+			y: 50, 
+			opacity: 0, 
+			duration: 0.8, 
+			stagger: 0.2 
+		});
+	});
+</script>
+
+<style>
+	.card {
+		padding: 1.5rem;
+		background: white;
+		border-radius: 12px;
+		margin-bottom: 1rem;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	}
+
+	h2 {
+		margin: 0 0 0.5rem 0;
+		color: #111827;
+	}
+
+	p {
+		margin: 0;
+		color: #4b5563;
+	}
+</style>
+

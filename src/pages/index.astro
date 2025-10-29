@@ -1,11 +1,107 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainLayout from "../layouts/MainLayout.astro";
+import Card from "../components/Card.astro";
+import { projects } from "../data/projects.js";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout>
+	<div class="min-h-screen bg-white">
+		<!-- Encabezado simplificado y profesional -->
+		<section class="py-8 px-4 md:py-10">
+			<div class="max-w-7xl mx-auto">
+				<h2 class="text-3xl md:text-4xl font-bold text-blue-dark">Portfolio</h2>
+			</div>
+		</section>
+
+		<!-- Card de Proyectos con descripción - tamaño reducido -->
+		<section class="px-4 mb-8">
+			<div class="max-w-7xl mx-auto">
+				<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-8 md:p-10 shadow-lg" data-title-card>
+					<div class="relative z-10 text-center max-w-2xl mx-auto">
+						<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+							Ingeniería Simple: Calidad y Maestría.
+						</h3>
+						<p class="text-base md:text-lg text-gray-700 leading-relaxed">
+							Explore nuestro portafolio de soluciones visuales. Cada maqueta refleja nuestra capacidad para gestionar datos complejos, sostenibilidad y operaciones empresariales, todo bajo una interfaz limpia y profesional.
+						</p>
+					</div>
+					
+					<!-- Elementos decorativos más pequeños -->
+					<div class="absolute top-0 right-0 w-48 h-48 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-slow"></div>
+					<div class="absolute bottom-0 left-0 w-48 h-48 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse-slow" style="animation-delay: 1500ms;"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Grid de tarjetas de proyectos -->
+		<section class="container mx-auto px-4 py-12 md:py-16 pb-20">
+			<div class="max-w-7xl mx-auto">
+				<h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">
+					Proyectos destacados
+				</h3>
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+					{projects.map((project) => (
+						<Card 
+							title={project.title}
+							description={project.description}
+							url={project.url}
+							thumbnail={project.thumbnail}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	</div>
+</MainLayout>
+
+<script>
+	import gsap from "gsap";
+
+	document.addEventListener("DOMContentLoaded", () => {
+		// Animación para el título de la sección
+		const titleCard = document.querySelector("[data-title-card]");
+		if (titleCard) {
+			gsap.from(titleCard, {
+				y: 30,
+				opacity: 0,
+				duration: 0.8,
+				ease: "power3.out",
+			});
+		}
+
+		// Animación mejorada para las tarjetas de proyectos con IntersectionObserver
+		const cards = document.querySelectorAll("[data-card]");
+		
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry, index) => {
+					if (entry.isIntersecting) {
+						// Opción 1: Usar GSAP (más suave)
+						gsap.to(entry.target, {
+							y: 0,
+							opacity: 1,
+							duration: 0.6,
+							delay: index * 0.1,
+							ease: "power3.out",
+						});
+						
+						// Opción 2: Usar la clase CSS (alternativa)
+						entry.target.classList.add('animate-fade-in-up');
+						
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{
+				threshold: 0.1,
+				rootMargin: "0px 0px -50px 0px",
+			}
+		);
+
+		// Inicializar tarjetas con estado inicial
+		cards.forEach((card) => {
+			gsap.set(card, { y: 50, opacity: 0 });
+			observer.observe(card);
+		});
+	});
+</script>
