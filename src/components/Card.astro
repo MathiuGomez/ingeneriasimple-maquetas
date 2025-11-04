@@ -9,50 +9,92 @@ interface Props {
 const { title, description, url, thumbnail } = Astro.props;
 ---
 
-<a 
-	href={url}
-	target="_blank"
-	rel="noopener noreferrer"
-	class="project-card group relative block overflow-hidden rounded-2xl bg-black aspect-[4/3] shadow-2xl"
-	data-card
->
-	<!-- Imagen de fondo -->
-	<img
-		src={thumbnail}
-		alt={title}
-		class="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 group-hover:opacity-70 group-hover:scale-105"
-		loading="lazy"
-		style="transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);"
-		onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-	/>
-	<!-- Fallback cuando la imagen no existe -->
-	<div class="hidden absolute inset-0 w-full h-full items-center justify-center text-white text-sm font-medium">
-		Sin imagen
-	</div>
+<div class="card-wrapper">
+	<a 
+		href={url}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="project-card block overflow-hidden rounded-2xl bg-white shadow-2xl"
+		data-card
+	>
+		<!-- Contenedor de imagen -->
+		<div class="card-image-container relative overflow-hidden aspect-[4/3] bg-black">
+			<img
+				src={thumbnail}
+				alt={title}
+				class="card-image w-full h-full object-cover object-center transition-all duration-500"
+				loading="lazy"
+				onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+			/>
+			<!-- Fallback cuando la imagen no existe -->
+			<div class="hidden absolute inset-0 w-full h-full items-center justify-center text-white text-sm font-medium">
+				Sin imagen
+			</div>
+		</div>
 
-	<!-- Overlay oscuro que aparece en hover -->
-	<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-    <!-- Contenido - Oculto por defecto, aparece en hover -->
-    <div class="relative p-5 sm:p-6 lg:p-7 h-full flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-3 group-hover:translate-y-0">
-        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 drop-shadow-lg line-clamp-2">
-            {title}
-        </h3>
-        <p class="text-sm sm:text-base text-white/95 leading-relaxed drop-shadow-md line-clamp-3">
-            {description}
-        </p>
-    </div>
-</a>
+		<!-- Contenido - Aparece debajo de la imagen en hover -->
+		<div class="card-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+			<div class="card-text p-4 sm:p-5 lg:p-6 opacity-0 transition-opacity duration-500 delay-75">
+				<h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2 line-clamp-2">
+					{title}
+				</h3>
+				<p class="text-sm sm:text-base text-gray-700 leading-relaxed line-clamp-3">
+					{description}
+				</p>
+			</div>
+		</div>
+	</a>
+</div>
 
 <style>
+	.card-wrapper {
+		position: relative;
+		isolation: isolate;
+		z-index: 1;
+	}
+
+	.card-wrapper:hover {
+		z-index: 100;
+	}
+
 	.project-card {
 		transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
 		box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
+		position: relative;
+		width: 100%;
 	}
 
-	.project-card:hover {
-		transform: translateY(-8px) scale(1.02);
+	.card-wrapper:hover .project-card {
+		transform: translateY(-8px) scale(1.01);
 		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+	}
+
+	.card-wrapper:not(:hover) .project-card {
+		transform: none;
+	}
+
+	.card-wrapper:hover .card-image {
+		transform: scale(1.05);
+	}
+
+	.card-wrapper:not(:hover) .card-image {
+		transform: scale(1);
+	}
+
+	.card-wrapper:hover .card-content {
+		max-height: 24rem;
+	}
+
+	.card-wrapper:not(:hover) .card-content {
+		max-height: 0;
+	}
+
+	.card-wrapper:hover .card-text {
+		opacity: 1;
+	}
+
+	.card-wrapper:not(:hover) .card-text {
+		opacity: 0;
 	}
 </style>
 
